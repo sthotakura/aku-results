@@ -1,0 +1,183 @@
+1|#||4|17700|updatePanel|ContentPlaceHolder1_upl|
+                                <div class="col-lg-10 col-md-10 col-sm-10 col-xs-10">
+                                    <div class="breadcome-list single-page-breadcome">
+                                       
+                                        <div class="row">
+                                            <div id="divSems" class="form-horizontal">
+                                                <div class="form-group">
+                                                    <label style="padding-right: 0px; color: darkblue; font-weight: bold;" class="control-label col-sm-2">Registration No:</label>
+                                                    <div style="padding-left: 20px; padding-top: 5px;" class="col-sm-2">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtregno" type="text" value="2550122067" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$txtregno\&#39;,\&#39;\&#39;)&#39;, 0)" onkeypress="if (WebForm_TextBoxKeyHandler(event) == false) return false;" id="ContentPlaceHolder1_txtregno" class="form-control" />
+                                                    </div>
+                                                    <label style="padding-left: 15px; padding-top: 10px; color: darkblue; font-weight: bold;" class="control-label col-sm-1">Year/Semester:</label>
+                                                    <div style="padding-left: 30px; padding-top: 5px" class="col-sm-2">
+                                                        <select name="ctl00$ContentPlaceHolder1$ddlSem" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$ddlSem\&#39;,\&#39;\&#39;)&#39;, 0)" id="ContentPlaceHolder1_ddlSem" class="form-control">
+	<option value="Select Sem">Select Sem</option>
+	<option selected="selected" value="1">1</option>
+
+</select>
+                                                    </div>
+                                                    <div style="padding-top: 5px">
+                                                        <input type="submit" name="ctl00$ContentPlaceHolder1$btnGetResult" value="GET RESULT" id="ContentPlaceHolder1_btnGetResult" class="btn btn-success" style="font-size:15px;font-weight:bold;padding-bottom: 5px" />
+                                                        <input type="submit" name="ctl00$ContentPlaceHolder1$btnPrint" value="PRINT" onclick="PrintResponse();" id="ContentPlaceHolder1_btnPrint" class="btn btn-primary" style="font-size:15px;font-weight:bold;padding-bottom: 5px" />
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div id="Resultsdiv">
+                                             <div class="row">
+                                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                     </div>
+                                                 </div>
+                                             <div class="row">
+                                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                     </div>
+                                                 </div>
+                                            <div class="col-md-12 form-group" style="text-align: center">
+                                                <img src="img/logo/Resultsmain.jpg" style="height: 130px; width: 500px; padding-top: 1px; padding-right: 15px" />
+                                            </div>
+                                            <br /> 
+
+                                             <div class="row">
+
+                                                     <div class="error-page-int_uglogin">
+                                                         <div class="text-center m-b-md custom-login">
+                                                             <h1>
+                                                                 <p style="text-align: center">
+                                                                     <span id="ContentPlaceHolder1_lblheader" style="color: green; background: unset; font-size: larger;">L.L.B 3 YEARS I SEMESTER REGULAR EXAMINATIONS RESULTS HELD IN FEB-2026</span>
+                                                                 </p>
+                                                             </h1>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                           
+                                            <div class="error-page-int_uglogin" hidden="hidden">
+                                                <div class="text-center m-b-md custom-login">
+                                                    <h1>
+                                                        <p style="text-align: center">
+                                                            <a id="ContentPlaceHolder1_ResultHeader" style="color: green; background: unset; font-size: larger;">SEP-2024</a>
+                                                        </p>
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                       
+
+                                            <div id="div" class="form-horizontal">
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">Name of the Candidate</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblName" class="control-label" style="font-weight: bold; font-size: small;"> : GAYAM BHARGAVI</span>
+                                                    </span>
+                                                </div>
+
+                                                 <div class="col-md-12 form-group" hidden="hidden" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">Course</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblCourse" class="control-label" style="font-weight: bold; font-size: small;"> : L.L.B 3 years</span>
+                                                    </span>
+                                                </div>
+
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: medium;">Registration Number</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblregno" class="control-label" style="font-weight: bold; font-size: medium;"> : 2550122067</span>
+                                                        
+                                                        
+                                                        
+                                                    </span>
+                                                </div>
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">College Name & Address</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblCollege" class="control-label" style="font-weight: bold; font-size: small;"> : INDIRA PRIYADARSINI LAW COLLEGE,KESAVANAGAR, PELLUR ROAD,ONGOLE</span>
+                                                    </span>
+                                                </div>
+
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143" hidden="hidden">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">Semester</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblSemester" class="control-label" style="font-weight: bold; font-size: small;"> : I SEMESTER</span>
+                                                    </span>
+                                                </div>
+                                                <table border = '1' style='width:100%'><tr  align='center'><th rowspan='2' style='text-align:center;border;font-weight:bold;padding-left:7px; width: 43px'>S.No</th><th rowspan='2' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 80px'> Paper Code</th><th rowspan='2' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 250px'>Paper Name</th><th rowspan='1' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 10px'>Max Marks</th><th rowspan='1' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 10px'>Marks Obtained</th><th rowspan='2' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 80px'>Grade Obtained</th><th rowspan='2' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 80px'>Result</th><th rowspan='1' style='text-align:center;border;font-weight:bold;padding-left:10px; width: 80px'>Remarks</th></tr><tr><tr align='center'><td style='text-align:center;color:darkblue'>1</td><td>3LLB101</td><td>Law of Contracts-I</td><td style='text-align:center;color:darkblue'>100</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:darkblue'></td><tr align='center'><td style='text-align:center;color:darkblue'>2</td><td>3LLB102</td><td>Family Law-I</td><td style='text-align:center;color:darkblue'>100</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:darkblue'></td><tr align='center'><td style='text-align:center;color:darkblue'>3</td><td>3LLB103</td><td>Law of Torts & Consumer Protection Law</td><td style='text-align:center;color:darkblue'>100</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:darkblue'></td><tr align='center'><td style='text-align:center;color:darkblue'>4</td><td>3LLB104</td><td>Constitutional Law-I</td><td style='text-align:center;color:darkblue'>100</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:darkblue'></td><tr align='center'><td style='text-align:center;color:darkblue'>5</td><td>3LLB105</td><td>Environmental Law</td><td style='text-align:center;color:darkblue'>100</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:red'>AB</td><td style='text-align:center;color:darkblue'></td></tr></table>
+                                                <br />
+
+                                                <div class="row">
+                                                    <div id="divCredits" class="form-horizontal">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-1"></div>
+                                                            <div class="col-sm-10">
+                                                                <div class="col-sm-2">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        </b></h5>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-2">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_TOTAL" style="text-align: center; font-weight: bold; font-size: medium; color: blue"></span></b></h5>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-2" >
+                                                                    <div style="font-weight: bold" class="col-sm-12" H>
+                                                                        </b></h5>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-sm-2"  hidden="hidden">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_CGPA2" style="text-align: center; font-weight: bold; font-size: medium; color: blue"></span></b></h5>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-sm-2"  hidden="hidden">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_CGPA3" style="text-align: center; font-weight: bold; font-size: medium; color: blue"></span></b></h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-1"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="row"   >
+                                                    <div id="divremarks" class="form-horizontal">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2"></div>
+                                                            <div class="col-sm-10">
+                                                                <div style="padding-top: 20px; font-weight: bold" class="col-sm-10">
+                                                                    <span id="ContentPlaceHolder1_lblResultRemark" style="color:Red;text-align: center; font-weight: bold; font-size: medium;">REMARKS : FAIL</span></b></h5>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-2"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                        
+                                        <br />
+                                        <div id="ContentPlaceHolder1_dvrvheader">
+                                        <tr>
+                                            <td colspan="6" style="color: fuchsia;">
+                                                <span class="fa fa-hand-o-right"></span><b style="color: fuchsia;">
+                                                    <a id="ContentPlaceHolder1_a2" style="font-size: medium; color: fuchsia; font-size: large">Apply Revaluation Through Online in college Only, Last Date is (08/06/2026)</a>                                        
+                                              <img src="img/anew.gif" style="width: 30px;" />
+                                            </td>
+                                        </tr>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            |0|hiddenField|__EVENTTARGET||0|hiddenField|__EVENTARGUMENT||0|hiddenField|__LASTFOCUS||964|hiddenField|__VIEWSTATE|/wEPDwUJNDcxMTg3ODMwD2QWAmYPZBYCAgMPZBYCAgMPZBYCAgEPZBYCZg9kFiACAQ8PFgIeBFRleHQFCjI1NTAxMjIwNjdkZAIDDxAPFgYeDURhdGFUZXh0RmllbGQFA1NFTR4ORGF0YVZhbHVlRmllbGQFA1NFTR4LXyFEYXRhQm91bmRnZBAVAgpTZWxlY3QgU2VtATEVAgpTZWxlY3QgU2VtATEUKwMCZ2cWAQIBZAIHDw8WAh4HRW5hYmxlZGdkZAIJDw8WAh8ABUZMLkwuQiAzIFlFQVJTIEkgU0VNRVNURVIgUkVHVUxBUiBFWEFNSU5BVElPTlMgUkVTVUxUUyBIRUxEIElOIEZFQi0yMDI2ZGQCCw8WAh4JaW5uZXJodG1sBQhTRVAtMjAyNGQCDQ8PFgIfAAURIDogR0FZQU0gQkhBUkdBVklkZAIPDw8WAh8ABRAgOiBMLkwuQiAzIHllYXJzZGQCEQ8PFgIfAAUNIDogMjU1MDEyMjA2N2RkAhkPDxYCHwAFQiA6IElORElSQSBQUklZQURBUlNJTkkgTEFXIENPTExFR0UsS0VTQVZBTkFHQVIsIFBFTExVUiBST0FELE9OR09MRWRkAhsPDxYCHwAFDSA6IEkgU0VNRVNURVJkZAIfDw8WBB8AZR4HVmlzaWJsZWhkZAIjDw8WBB8AZR8GaGRkAiUPDxYCHwBlZGQCJw8PFgIfAGVkZAIpDw8WBh8ABQ5SRU1BUktTIDogRkFJTB4JRm9yZUNvbG9yCo0BHgRfIVNCAgRkZAItDxYCHwZnFgICAQ8WAh8FBUtBcHBseSBSZXZhbHVhdGlvbiBUaHJvdWdoIE9ubGluZSBpbiBjb2xsZWdlIE9ubHksIExhc3QgRGF0ZSBpcyAoMDgvMDYvMjAyNilkZJbgbBWHugipJqbr7zBHEa27rxphHojBBv0RoPk3TTpv|8|hiddenField|__VIEWSTATEGENERATOR|6DB0BEDD|200|hiddenField|__EVENTVALIDATION|/wEdAAdpVPM5mePW7sntwa84f1PVCkQdxp4KjJiEA2eIFlb2VvfHDXbNJpLiZ1idBE/PG/K4v9WUWPLuyTZjrkUpvgFQzkScqoFwf8Lff/83HiWJq9LGo8O8y2am4TGIs9v3QCHSEwfOn6alsRzJy8wv1jf1XxcMkEmTio2vmgacDffxIy7zmOSPyefhwdEUkfvsO5Y=|0|asyncPostBackControlIDs|||0|postBackControlIDs|||54|updatePanelIDs||tctl00$ContentPlaceHolder1$upl,ContentPlaceHolder1_upl|0|childUpdatePanelIDs|||53|panelsToRefreshIDs||ctl00$ContentPlaceHolder1$upl,ContentPlaceHolder1_upl|2|asyncPostBackTimeout||90|22|formAction||./Student_Results.aspx|
