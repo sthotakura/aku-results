@@ -37,7 +37,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; }
 
-/* HEADER */
 .site-header { background: var(--header-bg); border-bottom: 1px solid var(--header-border); padding: 24px 24px 20px; }
 .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 18px; }
 .header-icon { font-size: 32px; line-height: 1; }
@@ -45,7 +44,6 @@ body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-
 .header-sub { font-size: 12px; color: var(--ink3); margin-top: 4px; letter-spacing: 0.2px; }
 .exam-pill { display: inline-block; margin-top: 7px; background: var(--gold); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; }
 
-/* STATS BAR */
 .stats-bar { background: var(--bg3); border-bottom: 1px solid var(--border); }
 .stats-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; }
 .stat-item { flex: 1; min-width: 90px; padding: 11px 16px; border-right: 1px solid var(--border); text-align: center; }
@@ -53,17 +51,14 @@ body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-
 .stat-val { font-family: var(--mono); font-size: 18px; color: var(--gold); display: block; font-weight: 500; }
 .stat-label { font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; display: block; }
 
-/* MAIN */
 .main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
 
-/* SEARCH */
 .search-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
 .search-box h2 { font-family: var(--serif); font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--ink); }
 .search-input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius); font-family: var(--sans); font-size: 14px; color: var(--ink); background: var(--bg2); outline: none; transition: border-color 0.18s, box-shadow 0.18s; }
 .search-input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(176,125,46,0.1); }
 .search-hint { font-size: 12px; color: var(--ink3); margin-top: 7px; }
 
-/* RESULT CARD */
 .result-card { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 24px; box-shadow: var(--shadow); overflow: hidden; animation: fadeUp 0.22s ease; }
 .result-card.visible { display: block; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
@@ -108,11 +103,9 @@ body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-
 .above { color: var(--green); }
 .below { color: var(--red); }
 
-/* NOT FOUND */
 .not-found { display: none; background: var(--red-bg); border: 1px solid #f0c9c5; border-radius: var(--radius); padding: 13px 18px; color: var(--red); margin-bottom: 20px; font-size: 13px; }
 .not-found.visible { display: block; }
 
-/* TABS */
 .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 22px; gap: 0; overflow-x: auto; }
 .tab-btn { padding: 9px 20px; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink2); white-space: nowrap; transition: color 0.15s; }
 .tab-btn:hover { color: var(--ink); }
@@ -122,17 +115,26 @@ body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-
 
 .section-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 18px; color: var(--ink); }
 
-/* FILTER ROW */
 .filter-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
 .filter-input, .filter-select { padding: 7px 12px; border: 1.5px solid var(--border); border-radius: var(--radius); font-family: var(--sans); font-size: 13px; background: var(--bg); color: var(--ink); outline: none; transition: border-color 0.15s; }
 .filter-input { flex: 1; min-width: 160px; }
 .filter-input:focus, .filter-select:focus { border-color: var(--gold); }
 .count-badge { font-size: 12px; color: var(--ink3); padding: 4px 10px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; }
 
-/* TABLE */
 .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg); }
-thead th { background: var(--bg3); color: var(--ink2); padding: 10px 12px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; white-space: nowrap; border-bottom: 1px solid var(--border); }
+thead th {
+  background: var(--bg3); color: var(--ink2);
+  padding: 10px 12px; text-align: left;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600;
+  white-space: nowrap; border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+thead th:hover { background: #ece9e1; color: var(--ink); }
+thead th.sort-asc, thead th.sort-desc { background: var(--gold-light); color: var(--gold); }
+thead th .sort-icon { display: inline-block; margin-left: 4px; font-size: 9px; opacity: 0.4; }
+thead th.sort-asc .sort-icon, thead th.sort-desc .sort-icon { opacity: 1; }
 tbody tr { border-bottom: 1px solid var(--bg3); transition: background 0.1s; cursor: pointer; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--gold-light); }
@@ -146,7 +148,6 @@ tbody td { padding: 9px 12px; }
 .bf { color: var(--red); font-size: 12px; font-weight: 600; }
 .sgpa-td { font-family: var(--mono); font-weight: 500; }
 
-/* SUBJECT CARDS */
 .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .subj-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; border-top: 3px solid var(--gold); box-shadow: var(--shadow); }
 .subj-name { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink); }
@@ -164,7 +165,6 @@ tbody td { padding: 9px 12px; }
 .bc { background: var(--gold); } .bp2 { background: #aaa; } .bf2 { background: var(--red); }
 .gbar-cnt { font-size: 10px; color: var(--ink3); width: 24px; text-align: right; }
 
-/* DIST CHART */
 .dist-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
 .dist-sub { font-size: 13px; color: var(--ink2); margin-bottom: 18px; }
 .dist-bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; }
@@ -305,7 +305,10 @@ const PAPERS=[
   {code:'3LLB105',short:'Env. Law',name:'Environmental Law'}
 ];
 
-var searchTimeout = null;
+var searchTimeout=null;
+var currentData=[];
+var sortCol='rank';
+var sortDir=1;
 
 function gradeClass(g){
   if(!g)return'';
@@ -408,7 +411,62 @@ function renderCard(s){
   });
 }
 
-function initTable(){renderTable(STUDENTS.filter(function(s){return s.name;}));}
+/* ---- SORT ---- */
+var COL_KEYS={
+  'rank':   function(s){return s.rank||9999;},
+  'reg':    function(s){return s.reg_no||'';},
+  'name':   function(s){return s.name||'';},
+  'p0':     function(s){var p=s.papers&&s.papers['3LLB101'];return(p&&!p.absent&&p.marks!==null)?p.marks:-1;},
+  'p1':     function(s){var p=s.papers&&s.papers['3LLB102'];return(p&&!p.absent&&p.marks!==null)?p.marks:-1;},
+  'p2':     function(s){var p=s.papers&&s.papers['3LLB103'];return(p&&!p.absent&&p.marks!==null)?p.marks:-1;},
+  'p3':     function(s){var p=s.papers&&s.papers['3LLB104'];return(p&&!p.absent&&p.marks!==null)?p.marks:-1;},
+  'p4':     function(s){var p=s.papers&&s.papers['3LLB105'];return(p&&!p.absent&&p.marks!==null)?p.marks:-1;},
+  'sgpa':   function(s){return s.sgpa||0;},
+  'result': function(s){return s.remarks||'';}
+};
+
+var COL_IDS=['rank','reg','name','p0','p1','p2','p3','p4','sgpa','result'];
+
+function sortData(data,col,dir){
+  var fn=COL_KEYS[col]||COL_KEYS['rank'];
+  return data.slice().sort(function(a,b){
+    var av=fn(a), bv=fn(b);
+    if(typeof av==='string'&&typeof bv==='string'){
+      return dir*(av.localeCompare(bv));
+    }
+    if(av===-1&&bv!==-1)return 1;
+    if(bv===-1&&av!==-1)return -1;
+    return dir*(av-bv);
+  });
+}
+
+function updateSortHeaders(){
+  var ths=document.querySelectorAll('#rankTable thead th');
+  ths.forEach(function(th,i){
+    th.classList.remove('sort-asc','sort-desc');
+    var icon=th.querySelector('.sort-icon');
+    if(icon)icon.textContent='⇅';
+    if(COL_IDS[i]===sortCol){
+      th.classList.add(sortDir===1?'sort-asc':'sort-desc');
+      if(icon)icon.textContent=sortDir===1?'▲':'▼';
+    }
+  });
+}
+
+function onHeaderClick(col){
+  if(sortCol===col){
+    sortDir*=-1;
+  }else{
+    sortCol=col;
+    sortDir=col==='rank'||col==='name'||col==='reg'?1:-1;
+  }
+  renderTable(currentData);
+}
+
+function initTable(){
+  currentData=STUDENTS.filter(function(s){return s.name;});
+  renderTable(currentData);
+}
 
 function getM(s,code){
   var p=s.papers&&s.papers[code];
@@ -417,10 +475,12 @@ function getM(s,code){
 }
 
 function renderTable(data){
+  currentData=data;
+  var sorted=sortData(data,sortCol,sortDir);
   var tbody=document.getElementById('rankBody');
   tbody.innerHTML='';
   document.getElementById('rowCount').textContent=data.length+' students';
-  data.forEach(function(s){
+  sorted.forEach(function(s){
     var tr=document.createElement('tr');
     var rc=s.rank===1?'r1':s.rank===2?'r2':s.rank===3?'r3':'';
     var rankTxt=s.rank?'#'+s.rank:'—';
@@ -443,6 +503,7 @@ function renderTable(data){
     });
     tbody.appendChild(tr);
   });
+  updateSortHeaders();
 }
 
 function filterTable(){
@@ -530,8 +591,23 @@ function switchTab(id,btn){
   document.getElementById('tab-'+id).classList.add('active');
 }
 
+function initSortHeaders(){
+  var ths=document.querySelectorAll('#rankTable thead th');
+  ths.forEach(function(th,i){
+    var icon=document.createElement('span');
+    icon.className='sort-icon';
+    icon.textContent='⇅';
+    th.appendChild(icon);
+    (function(col){
+      th.addEventListener('click',function(){onHeaderClick(col);});
+    })(COL_IDS[i]);
+  });
+}
+
 initStats();
 initTable();
+initSortHeaders();
+updateSortHeaders();
 initSubjects();
 initDist();
 
