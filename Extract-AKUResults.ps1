@@ -1,7 +1,15 @@
 param(
-    [string]$InputFolder = ".\results",
-    [string]$OutputCsv = ".\results.csv"
+    [string]$Semester = "1",
+    [string]$InputFolder,
+    [string]$OutputCsv
 )
+
+if (-not $InputFolder) {
+    $InputFolder = ".\results\sem$Semester"
+}
+if (-not $OutputCsv) {
+    $OutputCsv = ".\results-sem$Semester.csv"
+}
 
 function Decode-Html {
     param([string]$Text)
@@ -98,9 +106,16 @@ foreach ($file in $files) {
     $name  = Extract-SpanValue -Html $html -Id "ContentPlaceHolder1_lblName"
     $sgpa  = Extract-SpanValue -Html $html -Id "ContentPlaceHolder1_SGPA"
     $remark = Extract-SpanValue -Html $html -Id "ContentPlaceHolder1_lblResultRemark"
+    # CGPA2/CGPA3 are hidden on the portal until a student has 2+/3+ semesters of results;
+    # they hold AKU's own official cumulative CGPA once populated, so capture them if present
+    # rather than computing CGPA ourselves.
+    $cgpa2 = Extract-SpanValue -Html $html -Id "ContentPlaceHolder1_CGPA2"
+    $cgpa3 = Extract-SpanValue -Html $html -Id "ContentPlaceHolder1_CGPA3"
 
     $sgpa = ($sgpa -replace '^SGPA\s*:\s*', '').Trim()
     $remark = ($remark -replace '^REMARKS\s*:\s*', '').Trim()
+    $cgpa2 = ($cgpa2 -replace '^.*?:\s*', '').Trim()
+    $cgpa3 = ($cgpa3 -replace '^.*?:\s*', '').Trim()
 
     if (-not $regNo) {
         # fallback from filename if page has no result
@@ -119,6 +134,8 @@ foreach ($file in $files) {
         Subjects = $subjects
         Remarks  = $remark
         SGPA     = $sgpa
+        CGPA2    = $cgpa2
+        CGPA3    = $cgpa3
         SourceFile = $file.Name
     }
 }
@@ -146,6 +163,8 @@ foreach ($result in $parsedResults) {
 
     $row["Remarks"] = $result.Remarks
     $row["SGPA"] = $result.SGPA
+    $row["CGPA2"] = $result.CGPA2
+    $row["CGPA3"] = $result.CGPA3
     $row["Source File"] = $result.SourceFile
 
     $csvRows += [PSCustomObject]$row
