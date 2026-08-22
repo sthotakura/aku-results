@@ -310,6 +310,12 @@ var currentData=[];
 var sortCol='rank';
 var sortDir=1;
 
+function ordinalSuffix(n){
+  var i=Math.floor(n),mod100=i%100;
+  if(mod100>=11&&mod100<=13)return'th';
+  switch(i%10){case 1:return'st';case 2:return'nd';case 3:return'rd';default:return'th';}
+}
+
 function gradeClass(g){
   if(!g)return'';
   if(g==='A'||g==='A+')return'gA';
@@ -372,7 +378,7 @@ function renderCard(s){
   var passedCount=STUDENTS.filter(function(x){return x.remarks==='PASS'&&x.sgpa;}).length;
   var rcMedal=s.rank===1?'🥇 ':s.rank===2?'🥈 ':s.rank===3?'🥉 ':'';
   document.getElementById('rc-rank').textContent=s.rank?rcMedal+'#'+s.rank+' / '+passedCount:'—';
-  document.getElementById('rc-pct').textContent=s.percentile?s.percentile+'th %ile':'—';
+  document.getElementById('rc-pct').textContent=s.percentile?s.percentile+ordinalSuffix(s.percentile)+' %ile':'—';
   var total=0,hasAll=true;
   PAPERS.forEach(function(p){
     var pd=s.papers&&s.papers[p.code];
