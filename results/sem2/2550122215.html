@@ -1,0 +1,685 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" class=" js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" style=""><head><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><title>
+	AKU_PG
+</title><meta name="description"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- favicon
+		============================================ -->
+    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- Google Fonts
+		============================================ -->
+    <link href="css/fonts.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Bootstrap CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <!-- owl.carousel CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/owl.carousel.css"><link rel="stylesheet" href="css/owl.theme.css"><link rel="stylesheet" href="css/owl.transitions.css">
+    <!-- animate CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/animate.css">
+    <!-- normalize CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/normalize.css">
+    <!-- meanmenu icon CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/meanmenu.min.css">
+    <!-- main CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/main.css">
+    <!-- educate icon CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/educate-custon-icon.css">
+    <!-- morrisjs CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/morrisjs/morris.css">
+    <!-- mCustomScrollbar CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/scrollbar/jquery.mCustomScrollbar.min.css">
+    <!-- metisMenu CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/metisMenu/metisMenu.min.css"><link rel="stylesheet" href="css/metisMenu/metisMenu-vertical.css">
+    <!-- calendar CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/calendar/fullcalendar.min.css"><link rel="stylesheet" href="css/calendar/fullcalendar.print.min.css">
+    <!-- modals CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/modals.css">
+    <!-- style CSS
+		============================================ -->
+    <link rel="stylesheet" href="style_Index.css">
+    <!-- responsive CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- modernizr JS
+		============================================ -->
+    <script src="../js/vendor/modernizr-2.8.3.min.js"></script>
+
+    <!-- Data Validatiobs JS
+		============================================ -->
+    <script src="../js/Data_Validations.js"></script>
+
+    <!-- Data Validatiobs JS
+		============================================ -->
+    <link href="css/Loader.css" rel="stylesheet">
+
+    <!-- datepicker CSS
+		============================================ -->
+    <link rel="stylesheet" href="css/datapicker/datepicker3.css">
+
+
+    <script>
+        function ShowMessage(message, messagetype) {
+            var cssclass;
+            switch (messagetype) {
+                case 'Success':
+                    cssclass = 'alert alert-success'
+                    break;
+                case 'Error':
+                    cssclass = 'alert alert-danger'
+                    break;
+                case 'Warning':
+                    cssclass = 'alert alert-warning'
+                    break;
+                default:
+                    cssclass = 'alert alert-info'
+            }
+
+            $('#alert_container').empty();
+            $('#alert_container').append('<div id="alert_div" style="margin: 0 0.5%; -webkit-box-shadow: 3px 4px 6px #999;margin-top: 70px;margin-right: -50px;" '
+                + 'class="alert fade in ' + cssclass + '"><a href="#" class="close" data-dismiss="alert"'
+                + ' aria-label="close" onclick="return alert_container_close();">&times;</a><strong>' + messagetype + '!</strong> <span>' + message + '</span></div>');
+            $('#alert_container').show();
+            window.setTimeout(function () {
+                $(".alert").fadeTo(2000, 500).slideUp(400, function () {
+                    $('#alert_container').hide();
+                });
+            }, 2000);
+
+            $(document).ready(function () {
+
+                window.setTimeout(function () {
+                    $(".alert").fadeTo(2000, 500).slideUp(400, function () {
+                        $(this).hide();
+                    });
+                }, 3000);
+            }
+
+            );
+        }
+
+        function alert_container_close() {
+            $('#alert_container').empty();
+        }
+    </script>
+    
+    
+
+    <script type="text/javascript">
+        function refresh() {
+            
+        }
+        function PrintResponse() {
+
+            var dvReport = document.getElementById("Resultsdiv");
+            var frame1 = dvReport.getElementsByTagName("iframe")[0];
+
+            if (navigator.appName.indexOf("Internet Explorer") != -1) {
+                frame1.name = frame1.id;
+                window.frames[frame1.id].focus();
+                window.frames[frame1.id].print();
+                btnGoBack.visible = false;
+                btnPrint.visible = false;
+            }
+            else {
+
+                var printContents = document.getElementById("Resultsdiv").innerHTML;
+                var originalContents = document.body.innerHTML;
+
+                document.body.innerHTML = printContents;
+
+                window.print();
+
+                document.body.innerHTML = originalContents;
+                btnGoBack.visible = false;
+                btnPrint.visible = false;
+
+            }
+        }
+        window.onafterprint = function () {
+
+            window.location.reload(true);
+
+        };
+    </script>
+    <link rel="icon" href="fav_logo.png">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        @font-face {
+            font-family: "myFont";
+            src: url("Ubuntu.ttf");
+        }
+
+        * {
+            font-family: myFont;
+        }
+
+        .noBorder th, tr {
+            border: none !important;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            border: 1px solid #c5bfbf; /* Table Border Color */
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+
+        th, td {
+            padding: 5px;
+            text-align: left;
+        }
+
+        div.polaroid {
+            /*width: 250px;*/
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+            text-align: center;
+            padding-top: 14px;
+        }
+
+        .watermark {
+            background-image: url("au-big-logo.png");
+            position: relative;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        #main {
+            margin: 0 auto;
+            display: flex;
+        }
+
+        #sidebar {
+            width: 200px;
+            float: left;
+        }
+
+        #page-wrap {
+            margin-left: 1px;
+        }
+    </style>
+    <style>
+        .rightAlign td {
+            text-align: center;
+        }
+    </style>
+
+    <style>
+        .beta td {
+            border-style: solid;
+        }
+
+        
+    </style>
+
+<style type="text/css">.jqstooltip { position: absolute;left: 0px;top: 0px;visibility: hidden;background: rgb(0, 0, 0) transparent;background-color: rgba(0,0,0,0.6);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr=#99000000, endColorstr=#99000000);-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr=#99000000, endColorstr=#99000000)";color: white;font: 10px arial, san serif;text-align: left;white-space: nowrap;padding: 5px;border: 1px solid white;z-index: 10000;}.jqsfield { color: white;font: 10px arial, san serif;text-align: left;}</style></head>
+
+<body>
+    <br>
+    <br>
+    <form method="post" action="./Student_Results.aspx" id="form1">
+<div class="aspNetHidden">
+
+
+
+
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=8hpMrbdkw8MNJ43p_YR3h_YkbOXIMAxJ57TfbMdW9n0DIXA0kmNazfdcGTQ8y_6efWK-uOUPUgSxYAUgLSjlYe9dNzwzLyAyTEAAhz9oSog1&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=BUykp_Vuc91Oja_iZiiTpn1ffhyVLlmYBSe8o8PbckVVvJXJ_06JxP8jZQkHEnR2icnj5GPYniqMMhaJRvMLpRSX11zyiBbvoUQmD9lspUDkSCs4X6B-on97rYMvifSbtS-xJb2zS-KbcuQSAO-nTplakI_HzIXQO1NZVefQzcX4W2OOGcw-u7THoTNnZDfY0&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=osxgn_DO6ZaZgWc8JozLQiSaN1PyhXmxqmFo1CWVH2jRTYFmxuSfScjGiBi5mU-DgOBtTtimbPeHVJ2pd99g7cj33QII5t671F1T_pjCLWD9_L2lxVZcDANYu085m68TncewbDwjAtN83AdUGG4M2EkWW1i9eJJ9hwaRYVh_cEgl3GOaByuCJmEr9-d8MNrG0&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	
+	
+</div>
+
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'form1', ['tctl00$ContentPlaceHolder1$upl','ContentPlaceHolder1_upl'], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+
+        <div id="alert_div" style="margin-left: 65%; z-index: 9999999">
+            <div class="alert1" id="alert_container" aria-hidden="true" style="height: 0px; float: left; position: fixed; background-color: Transparent; width: 30%; text-align: center; z-index: 9999999">
+            </div>
+        </div>
+        <div>
+
+            <div>
+
+                
+                <!-- End Left menu area -->
+                <!-- Start Welcome area -->
+                <div class="all-content-wrapper">
+                    
+                    <div class="header-advance-area">
+                        <div class="header-top-area">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="header-top-wraper">
+                                            <div class="row">
+                                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                    <div class="header-top-menu tabl-d-n">
+                                                        <div style="display: inline-block; float: left">
+                                                            <img class="main-logo" src="../img/logo.png" alt="">
+                                                        </div>
+                                                        <ul class="nav navbar-nav mai-top-nav">
+                                                           
+                                                            
+                                                        
+                                                            <li class="nav-item alignright">
+                                                                <a href="#" data-toggle="dropdown" role="button" aria-expanded="false" class="nav-link dropdown-toggle" style="height: 10px">
+                                                                    <i class="fa fa-clock-o logo_style"></i><span class="logo_style">&nbsp;Mon-Sat : 10:00 AM to 5:30 PM</span> 
+                                                                </a>
+                                                            </li> 
+                                                             <li class="nav-item"><a href="../login.aspx" class="nav-link">Home</a>
+                                                            </li> 
+                                                            <li class="nav-item"><a href="../About_Us.aspx" class="nav-link">About Us</a>
+                                                            </li> 
+                                                             <li class="nav-item"><a href="../Contact_Us.aspx" class="nav-link">Contact Us</a>
+                                                            </li> 
+                                                             <li class="nav-item"><a href="../Settings/Refund_Concellation_Policy.aspx" class="nav-link">Refund &amp; Cancellation</a>
+                                                            </li> 
+                                                             <li class="nav-item"><a href="../Settings/Privacy_Policy.aspx" class="nav-link">Term and Conditions &amp; Privacy Policy</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Mobile Menu start -->
+                            <div class="mobile-menu-area">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="mobile-menu">
+                                                <nav id="dropdown" style="display: block;">
+                                                    <ul class="mobile-menu-nav"> 
+                                                        <li class="nav-item alignright">
+                                                            <a href="#" data-toggle="dropdown" role="button" aria-expanded="false" class="nav-link dropdown-toggle" style="height: 20px">
+                                                                <i class="fa fa-clock-o logo_style"></i><span class="logo_style">&nbsp;Mon-Sat : 10:00 AM to 5:30 PM</span> 
+                                                            </a>
+                                                        </li>
+                                                           <li class="nav-item"><a href="../Index.aspx" class="nav-link">Home</a>
+                                                            </li> 
+                                                            <li class="nav-item"><a href="../About_Us.aspx" class="nav-link">About Us</a>
+                                                            </li> 
+                                                             <li class="nav-item"><a href="../Contact_Us.aspx" class="nav-link">Contact Us</a>
+                                                            </li> 
+                                                         <li class="nav-item"><a href="../Settings/Refund_Concellation_Policy.aspx" class="nav-link">Refund &amp; Cancellation</a>
+                                                            </li> 
+                                                             <li class="nav-item"><a href="../Settings/Privacy_Policy.aspx" class="nav-link">Term and Conditions &amp; Privacy Policy</a>
+                                                            </li>
+                                                    </ul>
+                                                </nav>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Mobile Menu end -->
+                        </div>
+                        
+
+     <div class="breadcome-area">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"></div>
+                <div class="row" id="DivPrint">
+                    <div>
+                        <div id="ContentPlaceHolder1_upl">
+                                <div class="col-lg-10 col-md-10 col-sm-10 col-xs-10">
+                                    <div class="breadcome-list single-page-breadcome">
+                                       
+                                        <div class="row">
+                                            <div id="divSems" class="form-horizontal">
+                                                <div class="form-group">
+                                                    <label style="padding-right: 0px; color: darkblue; font-weight: bold;" class="control-label col-sm-2">Registration No:</label>
+                                                    <div style="padding-left: 20px; padding-top: 5px;" class="col-sm-2">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtregno" type="text" value="2550122215" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$txtregno\',\'\')', 0)" onkeypress="if (WebForm_TextBoxKeyHandler(event) == false) return false;" id="ContentPlaceHolder1_txtregno" class="form-control">
+                                                    </div>
+                                                    <label style="padding-left: 15px; padding-top: 10px; color: darkblue; font-weight: bold;" class="control-label col-sm-1">Year/Semester:</label>
+                                                    <div style="padding-left: 30px; padding-top: 5px" class="col-sm-2">
+                                                        <select name="ctl00$ContentPlaceHolder1$ddlSem" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlSem\',\'\')', 0)" id="ContentPlaceHolder1_ddlSem" class="form-control">
+	<option value="Select Sem">Select Sem</option>
+	<option value="1">1</option>
+	<option selected="selected" value="2">2</option>
+
+</select>
+                                                    </div>
+                                                    <div style="padding-top: 5px">
+                                                        <input type="submit" name="ctl00$ContentPlaceHolder1$btnGetResult" value="GET RESULT" id="ContentPlaceHolder1_btnGetResult" class="btn btn-success" style="font-size:15px;font-weight:bold;padding-bottom: 5px">
+                                                        <input type="submit" name="ctl00$ContentPlaceHolder1$btnPrint" value="PRINT" onclick="PrintResponse();" id="ContentPlaceHolder1_btnPrint" class="btn btn-primary" style="font-size:15px;font-weight:bold;padding-bottom: 5px">
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div id="Resultsdiv">
+                                             <div class="row">
+                                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                     </div>
+                                                 </div>
+                                             <div class="row">
+                                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                     </div>
+                                                 </div>
+                                            <div class="col-md-12 form-group" style="text-align: center">
+                                                <img src="img/logo/Resultsmain.jpg" style="height: 130px; width: 500px; padding-top: 1px; padding-right: 15px">
+                                            </div>
+                                            <br> 
+
+                                             <div class="row">
+
+                                                     <div class="error-page-int_uglogin">
+                                                         <div class="text-center m-b-md custom-login">
+                                                             <h1>
+                                                                 <p style="text-align: center">
+                                                                     <span id="ContentPlaceHolder1_lblheader" style="color: green; background: unset; font-size: larger;">L.L.B 3 YEARS II SEMESTER REGULAR EXAMINATIONS RESULTS HELD IN JUN-2026</span>
+                                                                 </p>
+                                                             </h1>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                           
+                                            <div class="error-page-int_uglogin" hidden="hidden">
+                                                <div class="text-center m-b-md custom-login">
+                                                    <h1>
+                                                        <p style="text-align: center">
+                                                            <a id="ContentPlaceHolder1_ResultHeader" style="color: green; background: unset; font-size: larger;">SEP-2024</a>
+                                                        </p>
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                       
+
+                                            <div id="div" class="form-horizontal">
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">Name of the Candidate</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblName" class="control-label" style="font-weight: bold; font-size: small;"> : SATYA SHOBHAKER RAO M</span>
+                                                    </span>
+                                                </div>
+
+                                                 <div class="col-md-12 form-group" hidden="hidden" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">Course</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblCourse" class="control-label" style="font-weight: bold; font-size: small;"> : L.L.B 3 years</span>
+                                                    </span>
+                                                </div>
+
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: medium;">Registration Number</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblregno" class="control-label" style="font-weight: bold; font-size: medium;"> : 2550122215</span>
+                                                        
+                                                        
+                                                        
+                                                    </span>
+                                                </div>
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">College Name &amp; Address</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblCollege" class="control-label" style="font-weight: bold; font-size: small;"> : INDIRA PRIYADARSINI LAW COLLEGE,KESAVANAGAR, PELLUR ROAD,ONGOLE</span>
+                                                    </span>
+                                                </div>
+
+
+                                                <div class="col-md-12 form-group" style="line-height: 0.52857143" hidden="hidden">
+                                                    <label for="test" style="font-weight: bold; font-size: small;">Semester</label>
+                                                    <span>
+                                                        <span id="ContentPlaceHolder1_lblSemester" class="control-label" style="font-weight: bold; font-size: small;"> : II SEMESTER</span>
+                                                    </span>
+                                                </div>
+                                                <table border="1" style="width:100%"><tbody><tr align="center"><th rowspan="2" style="text-align:center;border;font-weight:bold;padding-left:7px; width: 43px">S.No</th><th rowspan="2" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 80px"> Paper Code</th><th rowspan="2" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 250px">Paper Name</th><th rowspan="1" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 10px">Max Marks</th><th rowspan="1" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 10px">Marks Obtained</th><th rowspan="2" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 80px">Grade Obtained</th><th rowspan="2" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 80px">Result</th><th rowspan="1" style="text-align:center;border;font-weight:bold;padding-left:10px; width: 80px">Remarks</th></tr><tr></tr><tr align="center"><td style="text-align:center;color:darkblue">1</td><td>3LLB201</td><td>Law of Contracts –II</td><td style="text-align:center;color:darkblue">100</td><td style="text-align:center;color:darkblue">71</td><td style="text-align:center;color:darkblue">B+</td><td style="text-align:center;color:darkblue">P</td><td style="text-align:center;color:darkblue"></td></tr><tr align="center"><td style="text-align:center;color:darkblue">2</td><td>3LLB202</td><td>Family Law –II</td><td style="text-align:center;color:darkblue">100</td><td style="text-align:center;color:darkblue">60</td><td style="text-align:center;color:darkblue">B</td><td style="text-align:center;color:darkblue">P</td><td style="text-align:center;color:darkblue"></td></tr><tr align="center"><td style="text-align:center;color:darkblue">3</td><td>3LLB203</td><td>Bharatiya Nyaya Sanhita</td><td style="text-align:center;color:darkblue">100</td><td style="text-align:center;color:darkblue">60</td><td style="text-align:center;color:darkblue">B</td><td style="text-align:center;color:darkblue">P</td><td style="text-align:center;color:darkblue"></td></tr><tr align="center"><td style="text-align:center;color:darkblue">4</td><td>3LLB204</td><td>Constitutional Law-II</td><td style="text-align:center;color:darkblue">100</td><td style="text-align:center;color:darkblue">52</td><td style="text-align:center;color:darkblue">C</td><td style="text-align:center;color:darkblue">P</td><td style="text-align:center;color:darkblue"></td></tr><tr align="center"><td style="text-align:center;color:darkblue">5</td><td>3LLB205</td><td>Health Law</td><td style="text-align:center;color:darkblue">100</td><td style="text-align:center;color:darkblue">52</td><td style="text-align:center;color:darkblue">C</td><td style="text-align:center;color:darkblue">P</td><td style="text-align:center;color:darkblue"></td></tr></tbody></table>
+                                                <br>
+
+                                                <div class="row">
+                                                    <div id="divCredits" class="form-horizontal">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-1"></div>
+                                                            <div class="col-sm-10">
+                                                                <div class="col-sm-2">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_SGPA" style="text-align: center; font-weight: bold; font-size: medium; color: blue">SGPA : 5.90</span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-2">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_TOTAL" style="text-align: center; font-weight: bold; font-size: medium; color: blue"></span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-2">
+                                                                    <div style="font-weight: bold" class="col-sm-12" h="">
+                                                                        
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-sm-2" hidden="hidden">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_CGPA2" style="text-align: center; font-weight: bold; font-size: medium; color: blue"></span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-sm-2" hidden="hidden">
+                                                                    <div style="font-weight: bold" class="col-sm-12">
+                                                                        <span id="ContentPlaceHolder1_CGPA3" style="text-align: center; font-weight: bold; font-size: medium; color: blue"></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-1"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="row">
+                                                    <div id="divremarks" class="form-horizontal">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2"></div>
+                                                            <div class="col-sm-10">
+                                                                <div style="padding-top: 20px; font-weight: bold" class="col-sm-10">
+                                                                    <span id="ContentPlaceHolder1_lblResultRemark" style="color:Green;text-align: center; font-weight: bold; font-size: medium;">REMARKS : PASS</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-2"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                        
+                                        <br>
+                                        <div id="ContentPlaceHolder1_dvrvheader">
+                                        
+                                            
+                                                <span class="fa fa-hand-o-right"></span><b style="color: fuchsia;">
+                                                    <a id="ContentPlaceHolder1_a2" style="font-size: medium; color: fuchsia; font-size: large"></a>                                        
+                                              <img src="img/anew.gif" style="width: 30px;">
+                                            
+                                        
+
+                                        </b></div><b style="color: fuchsia;">
+                                    </b></div><b style="color: fuchsia;">
+                                </b></div><b style="color: fuchsia;">
+                            </b></div>
+                        <div id="ContentPlaceHolder1_uplP" style="display:none;" role="status" aria-hidden="true">
+	
+                                <div class="modal_Loader">
+                                    <div class="center">
+                                        <img alt="" src="../img/Loader.gif">
+                                    </div>
+                                </div>
+                            
+</div>
+                    </div>
+                </div>
+                <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+                        <div class="footer-copyright-area">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="footer-copy-right"> 
+                                            <p>
+                                                Copyright <a href="https://akuprakasam.ac.in/" target="_blank" class="logo_style">© 2023 Andhra Kesari University.</a> All rights reserved. Developed by <a href="http://dbasesolutions.in/" target="_blank" class="logo_style">D Base Solutions Private Limited.,</a>&nbsp;&nbsp;&nbsp;&nbsp; FOR SUPPORT CONTACT : 9491756938 <span id="siteseal"><script async="" type="text/javascript" src="https://seal.godaddy.com/getSeal?sealID=gAUu804eo944S5IyqegSGHyTQyBsRn8a5pguEZDb9xfNm8v42Eh4gzoUzEU8"></script></span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- jquery
+		============================================ -->
+                <script src="../js/vendor/jquery-1.12.4.min.js"></script>
+                <!-- bootstrap JS
+		============================================ -->
+                <script src="../js/bootstrap.min.js"></script>
+                <!-- wow JS
+		============================================ -->
+                <script src="../js/wow.min.js"></script>
+                <!-- price-slider JS
+		============================================ -->
+                <script src="../js/jquery-price-slider.js"></script>
+                <!-- meanmenu JS
+		============================================ -->
+                <script src="../js/jquery.meanmenu.js"></script>
+                <!-- owl.carousel JS
+		============================================ -->
+                <script src="../js/owl.carousel.min.js"></script>
+                <!-- sticky JS
+		============================================ -->
+                <script src="../js/jquery.sticky.js"></script>
+                <!-- scrollUp JS
+		============================================ -->
+                <script src="../js/jquery.scrollUp.min.js"></script>
+                <!-- counterup JS
+		============================================ -->
+                <script src="../js/counterup/jquery.counterup.min.js"></script>
+                <script src="../js/counterup/waypoints.min.js"></script>
+                <script src="../js/counterup/counterup-active.js"></script>
+                <!-- mCustomScrollbar JS
+		============================================ -->
+                <script src="../js/scrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+                <script src="../js/scrollbar/mCustomScrollbar-active.js"></script>
+                <!-- metisMenu JS
+		============================================ -->
+                <script src="../js/metisMenu/metisMenu.min.js"></script>
+                <script src="../js/metisMenu/metisMenu-active.js"></script>
+                <!-- morrisjs JS
+		============================================ -->
+                <script src="../js/morrisjs/raphael-min.js"></script>
+                <script src="../js/morrisjs/morris.js"></script>
+                <script src="../js/morrisjs/morris-active.js"></script>
+                <!-- morrisjs JS
+		============================================ -->
+                <script src="../js/sparkline/jquery.sparkline.min.js"></script>
+                <script src="../js/sparkline/jquery.charts-sparkline.js"></script>
+                <script src="../js/sparkline/sparkline-active.js"></script>
+                <!-- calendar JS
+		============================================ -->
+                <script src="../js/calendar/moment.min.js"></script>
+                <script src="../js/calendar/fullcalendar.min.js"></script>
+                <script src="../js/calendar/fullcalendar-active.js"></script>
+                <!-- tab JS
+		============================================ -->
+                <script src="../js/tab.js"></script>
+                <!-- plugins JS
+		============================================ -->
+                <script src="../js/plugins.js"></script>
+                <!-- main JS
+		============================================ -->
+                <script src="../js/main.js"></script>
+                <!-- datepicker JS
+		============================================ -->
+                <script src="../js/datapicker/bootstrap-datepicker.js"></script>
+                <script src="../js/datapicker/datepicker-active.js"></script>
+                <!-- input-mask JS
+		============================================ -->
+                <script src="../js/input-mask/jasny-bootstrap.min.js"></script>
+            </div>
+
+        </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(Sys.UI._UpdateProgress, {"associatedUpdatePanelId":"ContentPlaceHolder1_upl","displayAfter":500,"dynamicLayout":true}, null, null, $get("ContentPlaceHolder1_uplP"));
+});
+//]]>
+</script>
+<span style="display: none !important;"><input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value=""></span><span style="display: none !important;"><input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value=""></span><span style="display: none !important;"><input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value=""></span><span style="display: none !important;"><input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUJNDcxMTg3ODMwD2QWAmYPZBYCAgMPZBYCAgMPZBYCAgEPZBYCZg9kFiACAQ8PFgIeBFRleHQFCjI1NTAxMjIyMTVkZAIDDxAPFgYeDURhdGFUZXh0RmllbGQFA1NFTR4ORGF0YVZhbHVlRmllbGQFA1NFTR4LXyFEYXRhQm91bmRnZBAVAwpTZWxlY3QgU2VtATEBMhUDClNlbGVjdCBTZW0BMQEyFCsDA2dnZxYBAgJkAgcPDxYCHgdFbmFibGVkZ2RkAgkPDxYCHwAFR0wuTC5CIDMgWUVBUlMgSUkgU0VNRVNURVIgUkVHVUxBUiBFWEFNSU5BVElPTlMgUkVTVUxUUyBIRUxEIElOIEpVTi0yMDI2ZGQCCw8WAh4JaW5uZXJodG1sBQhTRVAtMjAyNGQCDQ8PFgIfAAUYIDogU0FUWUEgU0hPQkhBS0VSIFJBTyBNZGQCDw8PFgIfAAUQIDogTC5MLkIgMyB5ZWFyc2RkAhEPDxYCHwAFDSA6IDI1NTAxMjIyMTVkZAIZDw8WAh8ABUIgOiBJTkRJUkEgUFJJWUFEQVJTSU5JIExBVyBDT0xMRUdFLEtFU0FWQU5BR0FSLCBQRUxMVVIgUk9BRCxPTkdPTEVkZAIbDw8WAh8ABQ4gOiBJSSBTRU1FU1RFUmRkAh8PDxYCHwAFC1NHUEEgOiA1LjkwZGQCIw8PFgQfAGUeB1Zpc2libGVoZGQCJQ8PFgIfAGVkZAInDw8WAh8AZWRkAikPDxYGHwAFDlJFTUFSS1MgOiBQQVNTHglGb3JlQ29sb3IKTx4EXyFTQgIEZGQCLQ8WAh8GZxYCAgEPFgIfBWVkZC+2gAWqTTjpH8ZZLlWHuVNkazqv9Ducg61V2jQOx2h3"></span><span style="display: none !important;"><input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="6DB0BEDD"></span><span style="display: none !important;"><input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAh6j8SiejyrNasYztD5qr8lCkQdxp4KjJiEA2eIFlb2VvfHDXbNJpLiZ1idBE/PG/K4v9WUWPLuyTZjrkUpvgFQzkScqoFwf8Lff/83HiWJqwXbpOcN7y+zhYtoaUHShQXSxqPDvMtmpuExiLPb90Ah0hMHzp+mpbEcycvML9Y39WAI3VBgfxbPoHIR9na7LwhUVGVrCHgT8tqwBboAH8MC"></span></form><a id="scrollUp" href="#top" style="display: none; position: fixed; z-index: 2147483647;"><i class="fa fa-angle-up"></i></a>
+
+
+
+
+</body></html>

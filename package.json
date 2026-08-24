@@ -1,0 +1,12 @@
+{
+  "name": "aku-results",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape:sem2": "node scrape-sem2.mjs",
+    "build:index": "node build-index-data.mjs && node apply-index-data.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}
