@@ -94,6 +94,26 @@ for (const s of withCgpa) {
   s.percentile = Math.round(((n - higherCount) / n) * 1000) / 10;
 }
 
+// Per-semester dense rank + percentile (same formula, pool = that semester's PASS-with-SGPA students).
+for (const semNum of [1, 2]) {
+  const pool = students.filter((s) => {
+    const sem = s.semesters[semNum];
+    return sem && sem.remarks === "PASS" && sem.sgpa;
+  });
+  const poolN = pool.length;
+  for (const s of pool) {
+    const sem = s.semesters[semNum];
+    const higherCount = pool.filter((x) => x.semesters[semNum].sgpa > sem.sgpa).length;
+    const higherDistinct = new Set(pool.filter((x) => x.semesters[semNum].sgpa > sem.sgpa).map((x) => x.semesters[semNum].sgpa)).size;
+    sem.rank = 1 + higherDistinct;
+    sem.percentile = Math.round(((poolN - higherCount) / poolN) * 1000) / 10;
+  }
+  for (const s of students) {
+    const sem = s.semesters[semNum];
+    if (sem && sem.rank === undefined) { sem.rank = null; sem.percentile = null; }
+  }
+}
+
 function classAvg(byReg, subjects) {
   const avg = {};
   for (const subj of subjects) {
