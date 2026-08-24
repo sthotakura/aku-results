@@ -277,7 +277,7 @@ footer { background: var(--bg3); border-top: 1px solid var(--border); color: var
     <div class="table-wrap">
       <table id="rankTable">
         <thead><tr>
-          <th>Rank</th><th>Reg No</th><th>Name</th>
+          <th>S.No</th><th>Rank</th><th>Reg No</th><th>Name</th>
           <th>SGPA I</th><th>SGPA II</th><th>CGPA</th><th>Result</th>
         </tr></thead>
         <tbody id="rankBody"></tbody>
@@ -458,7 +458,7 @@ var COL_KEYS={
   'result': function(s){return s.cgpa!==null?'CLEARED':'BACKLOG';}
 };
 
-var COL_IDS=['rank','reg','name','sgpa1','sgpa2','cgpa','result'];
+var COL_IDS=[null,'rank','reg','name','sgpa1','sgpa2','cgpa','result'];
 
 function sortData(data,col,dir){
   var fn=COL_KEYS[col]||COL_KEYS['rank'];
@@ -512,12 +512,13 @@ function renderTable(data){
   var tbody=document.getElementById('rankBody');
   tbody.innerHTML='';
   document.getElementById('rowCount').textContent=data.length+' students';
-  sorted.forEach(function(s){
+  sorted.forEach(function(s,idx){
     var tr=document.createElement('tr');
     var rc=s.rank===1?'r1':s.rank===2?'r2':s.rank===3?'r3':'';
     var rankTxt=rc?'<span class="rank-stamp '+rc+'">'+s.rank+'</span>':(s.rank?'#'+s.rank:'—');
     var isCleared=s.cgpa!==null;
-    tr.innerHTML='<td class="rn">'+rankTxt+'</td>'
+    tr.innerHTML='<td class="mono-sm">'+(idx+1)+'</td>'
+      +'<td class="rn">'+rankTxt+'</td>'
       +'<td class="mono-sm">'+s.reg_no+'</td>'
       +'<td style="font-weight:500">'+(s.name||'—')+'</td>'
       +'<td>'+sgpaText(s,1)+'</td>'
@@ -656,6 +657,7 @@ function switchTab(id,btn){
 function initSortHeaders(){
   var ths=document.querySelectorAll('#rankTable thead th');
   ths.forEach(function(th,i){
+    if(!COL_IDS[i])return;
     var icon=document.createElement('span');
     icon.className='sort-icon';
     icon.textContent='⇅';
